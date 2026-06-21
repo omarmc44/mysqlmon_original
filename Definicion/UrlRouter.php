@@ -1,0 +1,15 @@
+<?PHP 
+define("metadata","https://10.49.3.108:8443/api/20190715/metadata");
+define("metadata_config","https://10.49.3.108:8443/api/20190715/metadata/bootstrap/config");
+define("metadata_status","https://10.49.3.108:8443/api/20190715/metadata/bootstrap/status");
+define("router_status","https://10.49.3.108:8443/api/20190715/router/status");
+define("rutas","https://10.49.3.108:8443/api/20190715/routes");
+define("rutas_cnx_ro","https://10.49.3.108:8443/api/20190715/routes/bootstrap_ro/connections");
+define("rutas_cnx_rw","https://10.49.3.108:8443/api/20190715/routes/bootstrap_rw/connections");
+define("rutas_destinos_ro","https://10.49.3.108:8443/api/20190715/routes/bootstrap_ro/destinations");
+define("rutas_destinos_rw","https://10.49.3.108:8443/api/20190715/routes/bootstrap_rw/destinations");
+define("status_ro","https://10.49.3.108:8443/api/20190715/routes/bootstrap_ro/status");
+define("status_rw","https://10.49.3.108:8443/api/20190715/routes/bootstrap_rw/status");
+define("salud_ro","https://10.49.3.108:8443/api/20190715/routes/bootstrap_ro/health");
+define("salud_rw","https://10.49.3.108:8443/api/20190715/routes/bootstrap_rw/health");
+?>

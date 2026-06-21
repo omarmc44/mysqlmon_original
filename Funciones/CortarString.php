@@ -1,0 +1,67 @@
+<?php
+/*
+after ('@', 'biohazard@online.ge');
+//returns 'online.ge'
+//from the first occurrence of '@'
+
+before ('@', 'biohazard@online.ge');
+//returns 'biohazard'
+//from the first occurrence of '@'
+
+between ('@', '.', 'biohazard@online.ge');
+//returns 'online'
+//from the first occurrence of '@'
+
+after_last ('[', 'sin[90]*cos[180]');
+//returns '180]'
+//from the last occurrence of '['
+
+before_last ('[', 'sin[90]*cos[180]');
+//returns 'sin[90]*cos['
+//from the last occurrence of '['
+
+between_last ('[', ']', 'sin[90]*cos[180]');
+//returns '180'
+//from the last occurrence of '['
+*/
+
+    function after ($comodin, $inthat)
+    {
+        if (!is_bool(strpos($inthat, $comodin)))
+        return substr($inthat, strpos($inthat,$comodin)+strlen($comodin));
+    };
+
+    function after_last ($comodin, $inthat)
+    {
+        if (!is_bool(strrevpos($inthat, $comodin)))
+        return substr($inthat, strrevpos($inthat, $comodin)+strlen($comodin));
+    };
+
+    function before ($comodin, $inthat)
+    {
+        return substr($inthat, 0, strpos($inthat, $comodin));
+    };
+
+    function before_last ($comodin, $inthat)
+    {
+        return substr($inthat, 0, strrevpos($inthat, $comodin));
+    };
+
+    function between ($comodin, $that, $inthat)
+    {
+        return before ($that, after($comodin, $inthat));
+    };
+
+    function between_last ($comodin, $that, $inthat)
+    {
+     return after_last($comodin, before_last($that, $inthat));
+    };
+
+// use strrevpos function in case your php version does not include it
+function strrevpos($instr, $needle)
+{
+    $rev_pos = strpos (strrev($instr), strrev($needle));
+    if ($rev_pos===false) return false;
+    else return strlen($instr) - $rev_pos - strlen($needle);
+};
+?>
